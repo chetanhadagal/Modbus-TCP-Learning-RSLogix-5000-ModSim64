@@ -24,27 +24,29 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 
 ### Architecture
 
-![Modbus TCP architecture: RSLogix 5000 engineering PC, Logix PLC as Modbus TCP client, ModSim64 as Modbus TCP server, connected over Ethernet](images/architecture.svg)
+<table><tr><td><img width="1353" height="617" alt="Screenshot 2026-07-14 195443" src="https://github.com/user-attachments/assets/bdf9a353-ed1a-4e85-b9ed-1dab0910c4c2" /><td/></tr></table>
 
 ### Modbus TCP frame structure
 
-![Modbus TCP frame structure: MBAP header (Transaction ID, Protocol ID, Length, Unit ID) followed by the PDU (Function Code, Address, Quantity/Value)](images/modbus_frame.svg)
+<table><tr><td><img width="1256" height="628" alt="Screenshot 2026-07-14 195418" src="https://github.com/user-attachments/assets/f4244f4a-8feb-4536-bfc8-537abb951535" /><td/></tr></table>
 
 ### Read / write exchange
 
-![Sequence diagram of the PLC reading and writing holding registers to and from ModSim64](images/data_flow.svg)
+<table><tr><td> <img width="1214" height="625" alt="Screenshot 2026-07-14 195356" src="https://github.com/user-attachments/assets/f5218595-2996-456f-92d4-c07a035eae2f" /><td/></tr></table>
 
 ## Screenshots
 
-> Add your own screenshots here as you go — this is what makes the repo useful to others learning the same setup.
+<table><tr><td><img width="1365" height="721" alt="Screenshot 2026-07-14 104553" src="https://github.com/user-attachments/assets/78f89226-ec8e-423f-8515-3f434d835918" />
+<td/><td><img width="1365" height="720" alt="Screenshot 2026-07-14 110352" src="https://github.com/user-attachments/assets/18182627-dfa6-4a01-a2de-eaa5d6b30087" /> <td/></tr></table>
 
-| RSLogix 5000 tag monitor | ModSim64 register grid |
-| --- | --- |
-| _(add screenshot: `images/rslogix_tags.png`)_ | _(add screenshot: `images/modsim64_registers.png`)_ |
+<table><tr><td><img width="1365" height="721" alt="Screenshot 2026-07-14 110736" src="https://github.com/user-attachments/assets/7cbec40a-b525-42f0-8980-f4f2374db8b6" />
+<td/><td><img width="1365" height="721" alt="Screenshot 2026-07-14 110836" src="https://github.com/user-attachments/assets/39386fef-8688-4cef-985e-0647461bf31f" /><td/></tr></table>
 
-| Modbus TCP instruction / AOI config | Connection status / diagnostics |
-| --- | --- |
-| _(add screenshot: `images/modbus_instruction_config.png`)_ | _(add screenshot: `images/comm_status.png`)_ |
+<table><tr><td><img width="1365" height="722" alt="Screenshot 2026-07-14 110923" src="https://github.com/user-attachments/assets/26b0e0fc-d3ea-4930-a81b-3510dbffbd5d" />
+<td/><td><img width="1365" height="720" alt="Screenshot 2026-07-14 111155" src="https://github.com/user-attachments/assets/802f57e4-42e1-42c0-9350-2138b37e8b38" /><td/></tr></table>
+
+<table><tr><td><img width="1365" height="720" alt="Screenshot 2026-07-14 111246" src="https://github.com/user-attachments/assets/92387d02-5837-4511-ab1d-19dbe21f92c1" />
+<td/><td><img width="1365" height="719" alt="Screenshot 2026-07-14 111457" src="https://github.com/user-attachments/assets/273d148b-1332-4625-ae23-d5932ce4cb98" /><td/></tr></table>
 
 ## Tech
 
