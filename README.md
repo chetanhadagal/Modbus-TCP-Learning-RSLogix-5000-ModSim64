@@ -1,14 +1,10 @@
 # Modbus TCP Learning — RSLogix 5000 & ModSim64
 
-[#modbus-tcp-learning--rslogix-5000--modsim64](#modbus-tcp-learning--rslogix-5000--modsim64)
-
 A hands-on learning project exploring **Modbus TCP** communication between an Allen-Bradley Logix PLC (programmed in **RSLogix 5000 / Studio 5000**) and **ModSim64**, a Windows-based Modbus slave simulator. The PLC acts as a **Modbus TCP client**, reading and writing holding registers on ModSim64 acting as the **Modbus TCP server**, using the native Modbus TCP instruction/AOI in Logix — no third-party gateway required.
 
 This repo documents what Modbus TCP is, how the client/server exchange works, and what I learned wiring it up end to end in simulation.
 
 ## What it does
-
-[#what-it-does](#what-it-does)
 
 - **Modbus TCP client on the PLC** — a Logix routine uses the native Modbus TCP instruction to open a connection to ModSim64 and issue read/write requests
 - **Holding register read** — polls a block of ModSim64 holding registers (4xxxx) on a timed interval and maps the values into PLC tags
@@ -17,8 +13,6 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 - **Live round-trip verification** — a value written from the PLC shows up in ModSim64, and a value edited manually in ModSim64 shows up back in the PLC tag on the next poll
 
 ## How it works
-
-[#how-it-works](#how-it-works)
 
 1. **ModSim64 is configured as a Modbus TCP server** on the engineering network, listening on the standard Modbus port (502), with a defined range of holding registers.
 2. **The Logix Modbus TCP client instruction is configured** with ModSim64's IP address, unit/slave ID, and the target register addresses.
@@ -30,25 +24,17 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 
 ### Architecture
 
-[#architecture](#architecture)
-
 ![Modbus TCP architecture: RSLogix 5000 engineering PC, Logix PLC as Modbus TCP client, ModSim64 as Modbus TCP server, connected over Ethernet](images/architecture.svg)
 
 ### Modbus TCP frame structure
-
-[#modbus-tcp-frame-structure](#modbus-tcp-frame-structure)
 
 ![Modbus TCP frame structure: MBAP header (Transaction ID, Protocol ID, Length, Unit ID) followed by the PDU (Function Code, Address, Quantity/Value)](images/modbus_frame.svg)
 
 ### Read / write exchange
 
-[#read--write-exchange](#read--write-exchange)
-
 ![Sequence diagram of the PLC reading and writing holding registers to and from ModSim64](images/data_flow.svg)
 
 ## Screenshots
-
-[#screenshots](#screenshots)
 
 > Add your own screenshots here as you go — this is what makes the repo useful to others learning the same setup.
 
@@ -62,8 +48,6 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 
 ## Tech
 
-[#tech](#tech)
-
 - **RSLogix 5000 / Studio 5000** — PLC programming environment
 - **Allen-Bradley Logix PLC** (ControlLogix / CompactLogix, or emulated via **Studio 5000 Logix Emulate**)
 - **Native Modbus TCP instruction/AOI** in Logix — no ProSoft or Ethernet/IP-to-Modbus gateway used
@@ -71,8 +55,6 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 - Standard Ethernet network between the engineering PC, PLC (or emulator), and ModSim64
 
 ## Run it
-
-[#run-it](#run-it)
 
 1. Install and open **ModSim64**; configure it as a **Modbus TCP server**, set the listening port to `502`, and define a block of holding registers with starting address and length.
 2. Note ModSim64's IP address (or use `localhost`/loopback if running the PLC via **Logix Emulate** on the same PC).
@@ -83,8 +65,6 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 
 ## What I learned
 
-[#what-i-learned](#what-i-learned)
-
 - **Modbus TCP strips out the CRC that RTU needs** — since TCP itself guarantees delivery, the frame is just the MBAP header plus the function code and data, which makes the protocol simpler to reason about than Modbus RTU.
 - **The Transaction ID is what ties a reply to its request** — useful once you start reading raw traffic in Wireshark, since a client can have more than one outstanding request.
 - **Register addressing off-by-one errors are a common trap** — the 4xxxx numbering convention (e.g. 40001) is one-based for humans, but the address field on the wire is zero-based, so mapping ModSim64's displayed register numbers to the instruction's address field takes care.
@@ -92,8 +72,6 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 - **Simulating the far end removes hardware as a variable** — using ModSim64 instead of a real device made it much faster to isolate whether an issue was in the PLC logic, the network, or the addressing, before ever touching real I/O.
 
 ## Next steps
-
-[#next-steps](#next-steps)
 
 - Capture and annotate a live Wireshark trace of the read/write exchange
 - Add fault/timeout handling logic on the PLC side (retry, connection-loss alarm)
@@ -103,12 +81,9 @@ This repo documents what Modbus TCP is, how the client/server exchange works, an
 
 ## Author
 
-[#author](#author)
-
 Add your name and links here.
 
 ## License
 
-[#license](#license)
 
 MIT
